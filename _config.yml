@@ -13,7 +13,8 @@ words_per_minute: 200
 
 # ---- Theme ------------------------------------------------------------
 # Local build / GitHub Actions: use the gem (see Gemfile).
-theme: minimal-mistakes-jekyll
+# theme                  : "minimal-mistakes-jekyll"
+remote_theme           : "mmistakes/minimal-mistakes"
 # Classic GitHub Pages branch build: comment out `theme` above and use:
 # remote_theme: "mmistakes/minimal-mistakes"
 minimal_mistakes_skin: "default"
