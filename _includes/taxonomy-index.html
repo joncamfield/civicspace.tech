@@ -1,0 +1,15 @@
+{%- comment -%} items: principles or SDGs, already sorted {%- endcomment -%}
+{% for item in include.items %}
+  {% assign tag_title = item.title %}
+  {% assign matches = site.technologies | where_exp: "t", "t.tags contains tag_title" | sort: "title" %}
+  <div class="taxonomy-item" id="{{ item.slug }}">
+    <h2><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h2>
+    {{ item.content | markdownify }}
+    {% if item.more_url %}<p><a href="{{ item.more_url }}">{{ item.more_label | default: "Read more" }}</a></p>{% endif %}
+    {% if matches.size > 0 %}
+    <p><strong>Related technologies &amp; trends:</strong>
+      {% for t in matches %}<a href="{{ t.url | relative_url }}">{{ t.title }}</a>{% unless forloop.last %} &middot; {% endunless %}{% endfor %}
+    </p>
+    {% endif %}
+  </div>
+{% endfor %}

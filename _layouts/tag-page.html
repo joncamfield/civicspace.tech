@@ -1,0 +1,21 @@
+---
+layout: single
+---
+
+{{ content }}
+
+{% if page.more_url %}
+<p><a href="{{ page.more_url }}" class="btn btn--info">{{ page.more_label | default: "Read more" }}</a></p>
+{% endif %}
+
+{% assign tag_title = page.title %}
+{% assign matches = site.technologies | where_exp: "t", "t.tags contains tag_title" | sort: "title" %}
+
+<h2 id="technologies">Related technologies &amp; trends</h2>
+{% if matches.size > 0 %}
+  {% include technology-rows.html items=matches style="grid" %}
+{% else %}
+  <p>No technologies are tagged with this yet.</p>
+{% endif %}
+
+<p style="clear:both"><a href="{{ page.parent_url | relative_url }}">&larr; {{ page.parent_title }}</a></p>

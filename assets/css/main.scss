@@ -1,0 +1,32 @@
+---
+---
+@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}";
+@import "minimal-mistakes";
+
+
+/* Small local tweaks only */
+
+div.page__hero--overlay {background-size: auto 175%; background-position: right;}
+
+.technology-rows .archive__item-teaser {aspect-ratio: 3 / 1.5; }
+.technology-rows .archive__item-teaser img {border-radius: 0px; object-fit: contain; max-height: 100%; width: 100%;}
+.technology-rows .archive__item-title { margin-top: 0; clear: all;}
+
+.taxonomy-item { margin-bottom: 2.5em; }
+.taxonomy-item h2 { margin-top: 0; }
+
+.page__footer-partners { margin-bottom: 1em; font-size: $type-size-6; color: $muted-text-color; }
+
+summary h2 {display:inline; }
+summary h3 {display:inline; }
+
+/* colors:
+
+teal c6e2da
+yellow #efec8e
+blue #4d559c
+navy #212a5e
+pinkish c494c1
+
+*/
+/*summary {background-color: #c6e2da; border-top: 1px solid teal; border-bottom: 1px solid teal; margin: 10px 0px 10px 0px; width: 100%; clear: left; }*/

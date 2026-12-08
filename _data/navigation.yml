@@ -1,0 +1,11 @@
+main:
+  - title: "Technologies"
+    url: /#technologies
+  - title: "Principles"
+    url: /principles-for-digital-development/
+  - title: "SDGs"
+    url: /sustainable-development-goals/
+  - title: "About"
+    url: /about/
+  - title: "Contact"
+    url: /contact/

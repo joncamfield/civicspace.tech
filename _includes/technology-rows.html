@@ -1,0 +1,32 @@
+{%- comment -%}
+  Renders technologies as minimal-mistakes feature rows.
+  items: array of technology documents
+  style: "rows" (default, alternating image left/right) or "grid" (3-up cards)
+{%- endcomment -%}
+{%- assign style = include.style | default: "grid" -%}
+<div class="feature__wrapper technology-rows">
+  {%- for t in include.items -%}
+    {%- assign odd = forloop.index0 | modulo: 2 -%}
+    {%- if style == "grid" -%}
+      {%- assign item_class = "feature__item" -%}
+    {%- elsif odd == 0 -%}
+      {%- assign item_class = "feature__item--left" -%}
+    {%- else -%}
+      {%- assign item_class = "feature__item--right" -%}
+    {%- endif -%}
+    <div class="{{ item_class }}">
+      <div class="archive__item">
+        {%- if t.teaser %}
+        <div class="archive__item-teaser" style="background-color: {{t.header(overlay_color)}};" >
+          <a href="{{ t.url | relative_url }}"><img src="{{ t.teaser | relative_url }}" alt="{{ t.description | escape }}"></a>
+        </div>
+        {%- endif %}
+        <div class="archive__item-body">
+          <h2 class="archive__item-title"><a href="{{ t.url | relative_url }}">{{ t.title }}</a></h2>
+          <!--<div class="archive__item-excerpt"><p>{{ t.description }}</p></div>
+          <p><a href="{{ t.url | relative_url }}" class="btn btn--primary">Explore</a></p>-->
+        </div>
+      </div>
+    </div>
+  {%- endfor -%}
+</div>

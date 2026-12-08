@@ -1,0 +1,82 @@
+// CivicSpace overrides. Self-contained on purpose: no theme variables or functions,
+// so this file keeps working before and after the theme itself is migrated to @use.
+
+$rule: rgba(128, 128, 128, 0.35); // plain CSS color function: not deprecated
+
+// ---- Feature rows / taxonomy -------------------------------------------
+.technology-rows {
+  .archive__item-teaser img { border-radius: 4px;}
+  .archive__item-title { margin-top: 0; }
+}
+
+
+.taxonomy-item {
+  margin-bottom: 2.5em;
+  h2 { margin-top: 0; }
+}
+
+// ---- Footer -------------------------------------------------------------
+.page__footer-partners {
+  margin-bottom: 1em;
+  font-size: 0.75em;
+  opacity: 0.85;
+}
+.page__footer-logos img {
+  height: 2.5em;
+  width: auto;
+  margin: 0 1em 0.5em 0;
+  vertical-align: middle;
+}
+
+// ---- Collapsible sections (<details>) ---------------------------------
+.details-controls { margin-bottom: 1em; }
+
+.page__content details {
+  margin: 0 0 0.75em;
+
+  > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker { display: none; }
+
+    // CSS chevron: points right when closed, down when open
+    &::before {
+      content: "";
+      flex: none;
+      width: 0.5em;
+      height: 0.5em;
+      border-right: 2px solid currentcolor;
+      border-bottom: 2px solid currentcolor;
+      transform: rotate(-45deg);
+      transition: transform 0.15s ease;
+    }
+
+    h2 {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+  }
+
+  &[open] > summary::before { transform: rotate(45deg); }
+
+  &.section {
+    padding-bottom: 0.5em;
+    border-bottom: 1px solid $rule;
+    > summary { margin: 0.75em 0; }
+  }
+
+  &.subsection {
+    margin-left: 1.25em;
+    > summary { font-weight: 700; margin: 0.5em 0; }
+  }
+}
+
+@media print {
+  .details-controls,
+  .page__content details > summary::before { display: none; }
+}

@@ -1,0 +1,70 @@
+# ---- Site -------------------------------------------------------------
+title: "CivicSpace.tech"
+masthead_title: "CivicSpace.tech"
+title_separator: "-"
+description: "Strengthening Civil Society Globally: an interactive resource on how digital technologies are used in civic space."
+locale: "en-US"
+url: ""            # e.g. https://example.org
+baseurl: ""        # e.g. /civicspace if served from a sub-path
+search: true
+search_full_content: true
+breadcrumbs: false
+words_per_minute: 200
+
+# ---- Theme ------------------------------------------------------------
+# Local build / GitHub Actions: use the gem (see Gemfile).
+theme: minimal-mistakes-jekyll
+# Classic GitHub Pages branch build: comment out `theme` above and use:
+# remote_theme: "mmistakes/minimal-mistakes"
+minimal_mistakes_skin: "default"
+
+# ---- Build ------------------------------------------------------------
+markdown: kramdown
+highlighter: rouge
+plugins:
+  - jekyll-include-cache
+  - jekyll-sitemap
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+
+# ---- Collections ------------------------------------------------------
+collections:
+  technologies:
+    output: true
+    permalink: /technologies/:name/
+  principles:
+    output: true
+    permalink: /principles/:name/
+  sdgs:
+    output: true
+    permalink: /sdgs/:name/
+
+defaults:
+  - scope: { path: "", type: technologies }
+    values:
+      layout: technology
+      toc: true
+      toc_sticky: true
+      toc_label: "On this page"
+      toc_levels: "2"
+      read_time: false
+      share: false
+  - scope: { path: "", type: principles }
+    values:
+      layout: tag-page
+      parent_url: /principles-for-digital-development/
+      parent_title: "All Principles for Digital Development"
+      share: false
+  - scope: { path: "", type: sdgs }
+    values:
+      layout: tag-page
+      parent_url: /sustainable-development-goals/
+      parent_title: "All Sustainable Development Goals"
+      share: false
+  - scope: { path: "", type: pages }
+    values:
+      layout: single
+      share: false

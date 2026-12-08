@@ -1,0 +1,10 @@
+{%- capture pr %}{% for p in site.principles %}{% if page.tags contains p.title %}<a href="{{ p.url | relative_url }}" class="page__taxonomy-item p-category" rel="tag">{{ p.title }}</a>{% endif %}{% endfor %}{% endcapture -%}
+{%- capture sd %}{% for s in site.sdgs %}{% if page.tags contains s.title %}<a href="{{ s.url | relative_url }}" class="page__taxonomy-item p-category" rel="tag">{{ s.title }}</a>{% endif %}{% endfor %}{% endcapture -%}
+{%- assign pr = pr | strip -%}
+{%- assign sd = sd | strip -%}
+{% if pr != "" %}
+<p class="page__taxonomy"><strong><i class="fas fa-fw fa-tags" aria-hidden="true"></i> Principles for Digital Development: </strong><span itemprop="keywords">{{ pr }}</span></p>
+{% endif %}
+{% if sd != "" %}
+<p class="page__taxonomy"><strong><i class="fas fa-fw fa-tags" aria-hidden="true"></i> Sustainable Development Goals: </strong><span itemprop="keywords">{{ sd }}</span></p>
+{% endif %}
